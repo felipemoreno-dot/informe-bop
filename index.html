@@ -51,7 +51,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 <div id="sitio" hidden><div id="barra"><span class="wm" aria-label="fjme">fjme<i>.</i></span><div id="pags" role="tablist"></div><div id="xls"></div></div><div id="marco"><div id="carga">Cargando…</div></div></div>
 <script>
 "use strict";
-const C = {"v":"95245185","iter":600000,"sal":"i8XR3JuBCujVwdlnvR68kQ==","m":"QHBafVLINpzwl4dKLbYnkVX6uHH0AtQ1gwqEPGK/uUTPnMK8DKqnUu+pZW3zjnhizsDb4Koxa3ymRhL4SkwR/oyOe3pmghUDTgilDKeI49oXVLqdiF4/kWwVRvCl6VAACB94gg0DbtcEfBbYcwsaqZ50YtVz0q6CfHHUYJeJG+pRUMu6XI5UaDKPSmuaxoTfVu0pjGzvQurAgWVJG8Ct/qi4x08sTGYtT6CyNhaeMHS+fmHUjl0C/5ia2KyzzHGVzuhwGuIsjBonPWUyDuxqVyKLOGx4gVpjGVl4H6kskkZEaKxwr3nFUAkRXpnLWQ=="}, $ = id => document.getElementById(id), marcos = {};
+const C = {"v":"89947d0c","iter":600000,"sal":"2aC9U5PTd6o2wMNCrnpjGw==","m":"ekRPnXw0P+0OLdSFALWCxO7m8XaeflpV+tCrtW7Dxcwo0X1NOlPBvjKIHNSm96DjeE2KxoTF4gShHq6MJDG1QXuilV2RUxx24n00xb0j8eK7AkjXjT/CR60VAfF06eti3EP+apT8yacsiy7yuCEi9Em3DUk75ugPapGqJRn9jFN9lAqNcI3lDjNgti7LxYEfngCfiWFZCf32VevQBi1sCGjy/AgRv8Q6ST/YEL8DxdojUGUpZonG7+JiyYTI95woH6b4oZ9Yc3UTM9MfmHexM+yCnfw2C0LOz3MCIlEWiJqJ3B6SJoWpOni4t2Mi2dwEv+iWujk="}, $ = id => document.getElementById(id), marcos = {};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let llave;
 async function derivar(clave) {
@@ -92,6 +92,8 @@ async function entrar(clave) {
   document.title = m.titulo; $("puerta").hidden = true; $("sitio").hidden = false; $("barra").title = m.fecha;
   for (const p of m.paginas) { const b = document.createElement("button"); b.textContent = p.r; b.dataset.f = p.f; b.setAttribute("role", "tab"); b.onclick = () => mostrar(p); $("pags").append(b); }
   for (const x of m.excel) { const b = document.createElement("button"); b.textContent = x.r; b.onclick = () => bajar(x, b); $("xls").append(b); }
+  // una página puede pedir que se abra otra (el informe lleva a la cartera proyecto a proyecto)
+  addEventListener("message", ev => { const p = ev.data && m.paginas.find(x => x.f === ev.data.ir); if (p && Object.values(marcos).some(i => i.contentWindow === ev.source)) mostrar(p); });
   mostrar(m.paginas[0]);
 }
 $("f").addEventListener("submit", async ev => {
